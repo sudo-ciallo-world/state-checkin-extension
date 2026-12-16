@@ -1,0 +1,180 @@
+/* 共享状态天气画 + 宠物实景动图样式（适用于历史记录卡片、放大拍立得、打卡后相册） */
+
+.sc-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 500 / 440;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #FAFAF6;
+  user-select: none;
+}
+
+.sc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sc-ink {
+  fill: none;
+  stroke: #1F2A44;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sc-pencil {
+  fill: none;
+  stroke: #8E98B0;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sc-hand {
+  font-family: var(--hand, 'Long Cang', 'KaiTi', 'STKaiti', cursive);
+}
+
+/* 去掉高频切换的 SVG 柏林噪声位移滤镜，避免大图和历史页空转吃 CPU */
+.sc-boil { animation: none; filter: none; }
+.sc-wash { filter: none; }
+.sc-halo { filter: none; stroke-opacity: .72; }
+
+/* 列表小卡隐藏山后提示，保持清晰锐利和低 CPU */
+.sc-stage.sc-compact .sc-sun-hid { display: none; }
+
+/* 未显示的天气图层、以及视口外/后台/失焦时暂停全部动画 */
+.sc-off,
+.sc-off *,
+.sc-stage.sc-paused,
+.sc-stage.sc-paused * {
+  animation-play-state: paused !important;
+}
+
+/* ---------- 场景动画 ---------- */
+.sc-wind { animation: sc-drift 2.4s ease-in-out infinite alternate; }
+@keyframes sc-drift { from { transform: translateX(-16px); } to { transform: translateX(30px); } }
+
+.sc-drift { animation: sc-cdrift 9s ease-in-out infinite alternate; }
+@keyframes sc-cdrift { to { transform: translateX(20px); } }
+
+.sc-rain { animation: sc-fall .6s linear infinite; }
+@keyframes sc-fall { from { transform: translate(5px, -20px); } to { transform: translate(-5px, 20px); } }
+
+.sc-storm { animation: sc-storm 2.6s steps(1) infinite; }
+@keyframes sc-storm { 0%, 100% { opacity: 0; } 64% { opacity: .6; } 66% { opacity: 0; } 74% { opacity: .35; } 76% { opacity: 0; } }
+
+.sc-spin { animation: sc-spin 9s linear infinite; }
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+
+.sc-pulse { animation: sc-pulse 1.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes sc-pulse { to { transform: scale(1.14); } }
+
+.sc-twinkle { animation: sc-tw 1.8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes sc-tw { to { opacity: .25; transform: scale(.55); } }
+
+.sc-gust { animation: sc-gust .45s ease-in-out infinite alternate; }
+@keyframes sc-gust { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+
+.sc-leaf { animation: sc-fly 2.2s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes sc-fly { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(400px, -70px) rotate(560deg); opacity: 0; } }
+
+.sc-steam { animation: sc-steam 1.6s ease-in-out infinite; }
+@keyframes sc-steam { 0% { transform: translateY(5px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-9px); opacity: 0; } }
+
+.sc-ripple { animation: sc-ripple 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes sc-ripple { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+
+.sc-flap { animation: sc-flap 3.4s ease-in-out infinite alternate; }
+@keyframes sc-flap { to { transform: translate(34px, -12px); } }
+
+/* ---------- 宠物（1px = 0.2cqw，任意尺寸按比例精准缩放） ---------- */
+.sc-walker {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --d: .8;
+  --h: 5;
+  --cyc: 12.8s;
+  --beat: 3.2s;
+}
+
+.sc-pet { position: absolute; }
+.sc-hopper, .sc-facer { position: absolute; inset: 0; }
+.sc-pm { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.sc-pm.sc-sleep { transform: rotate(-13deg) translateY(1.2cqw); }
+.sc-pm.sc-drowsy { transform: rotate(-6deg) translateY(.4cqw); }
+.sc-win { position: absolute; inset: 0; overflow: hidden; }
+.sc-spr { position: absolute; left: 0; top: 0; height: 100%; width: 1200%; max-width: none; }
+.sc-spr:not([src]) { visibility: hidden; }
+
+.sc-walker.sc-roam { animation: sc-walk var(--cyc) ease-in-out infinite; }
+@keyframes sc-walk {
+  0% { transform: translateX(0); }
+  10%, 25% { transform: translateX(calc(var(--d) * 22cqw)); }
+  35%, 50% { transform: translateX(calc(var(--d) * 6cqw)); }
+  60%, 75% { transform: translateX(calc(var(--d) * -18cqw)); }
+  85%, 100% { transform: translateX(0); }
+}
+
+.sc-roam .sc-hopper { animation: sc-hopy var(--cyc) linear infinite; }
+@keyframes sc-hopy {
+  0%, 25%, 50%, 75% { transform: translateY(0); animation-timing-function: ease-out; }
+  2.5%, 7.5%, 27.5%, 32.5%, 52.5%, 57.5%, 77.5%, 82.5% { transform: translateY(calc(var(--h) * -.2cqw)); animation-timing-function: ease-in; }
+  5%, 10%, 30%, 35%, 55%, 60%, 80%, 85% { transform: translateY(0); animation-timing-function: ease-out; }
+  100% { transform: translateY(0); }
+}
+
+.sc-roam .sc-facer { animation: sc-face var(--cyc) step-end infinite; }
+@keyframes sc-face { 0% { transform: scaleX(1); } 25% { transform: scaleX(-1); } 75%, 100% { transform: scaleX(1); } }
+
+.sc-roam .sc-spr { animation: sc-sprA var(--beat) infinite; }
+.sc-still .sc-spr { animation: sc-sprB var(--beat) infinite; }
+@keyframes sc-sprA {
+  0% { transform: translateX(0); animation-timing-function: steps(12, jump-none); }
+  40% { transform: translateX(-91.6667%); animation-timing-function: step-start; }
+  100% { transform: translateX(0); }
+}
+@keyframes sc-sprB {
+  0% { transform: translateX(0); animation-timing-function: steps(12, jump-none); }
+  40% { transform: translateX(-91.6667%); animation-timing-function: step-start; }
+  100% { transform: translateX(0); }
+}
+
+.sc-shadow { position: absolute; border-radius: 50%; background: rgba(31, 42, 68, .2); }
+.sc-sweat { position: absolute; left: 14%; top: 6%; width: 3.6cqw; height: 5cqw; }
+.sc-zzz {
+  position: absolute;
+  right: -6cqw;
+  top: -1.6cqw;
+  font-family: var(--hand, 'Long Cang', 'KaiTi', 'STKaiti', cursive);
+  color: #F6F1DE;
+  white-space: nowrap;
+  animation: sc-zf 2.4s ease-in-out infinite;
+}
+@keyframes sc-zf {
+  0% { transform: translate(0, 1.6cqw); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(3.2cqw, -3.6cqw); opacity: 0; }
+}
+
+.sc-umb {
+  position: absolute;
+  left: calc(50% - 12cqw);
+  top: -11.6cqw;
+  width: 24cqw;
+  height: 14cqw;
+  transform-origin: 50% 100%;
+  animation: sc-umb 3.2s ease-in-out infinite alternate;
+}
+@keyframes sc-umb { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.sc-umb.sc-shake { animation: sc-umb2 1.1s ease-in-out infinite alternate; }
+@keyframes sc-umb2 { from { transform: rotate(-10deg) translateX(-.6cqw); } to { transform: rotate(7deg) translateX(.4cqw); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-stage *:not(.sc-spr) { animation: none !important; transition: none !important; }
+}

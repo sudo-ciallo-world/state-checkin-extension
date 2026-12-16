@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>状态记录</title>
+  <link rel="stylesheet" href="hand.css" />
+</head>
+<body class="pop">
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="n"></feTurbulence><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2 1.4" result="m"></feColorMatrix><feComposite in="SourceGraphic" in2="m" operator="in"></feComposite></filter>
+  </svg>
+  <main class="popin">
+    <div class="h2box">
+      <svg class="ul" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path class="uline" pathLength="100" d="M4 12 C 50 6, 120 16, 196 9"></path></svg>
+      <h1>状态记录</h1>
+    </div>
+    <button id="checkinBtn" type="button" class="go hb">现在打卡</button>
+    <button id="todayBtn" type="button" class="add">今天的记录</button>
+    <button id="historyBtn" type="button" class="add">全部历史</button>
+    <button id="optionsBtn" type="button" class="link">设置</button>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

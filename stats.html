@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>状态记录历史</title>
+  <link rel="stylesheet" href="hand.css" />
+  <link rel="stylesheet" href="scene.css" />
+  <link rel="stylesheet" href="history-hand.css" />
+</head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap></filter>
+    <filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="n"></feTurbulence><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2 1.4" result="m"></feColorMatrix><feComposite in="SourceGraphic" in2="m" operator="in"></feComposite></filter>
+    <filter id="b1"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="4"></feDisplacementMap></filter>
+    <filter id="b2"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="4"></feDisplacementMap></filter>
+    <filter id="wc"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="4"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="10"></feDisplacementMap><feGaussianBlur stdDeviation="0.6"></feGaussianBlur></filter>
+  </svg>
+
+  <div class="wrap">
+    <header class="head">
+      <div class="titles">
+        <h1>记录历史</h1>
+        <p class="lede">每次打卡的照片都收在这里</p>
+        <svg class="arrow" width="64" height="44" viewBox="0 0 64 44" aria-hidden="true"><path class="ink" d="M4 26 C 18 10, 34 34, 54 18 M45 12 L55 18 L47 27"></path></svg>
+      </div>
+      <div class="headacts">
+        <button id="optionsBtn" type="button" class="link">设置</button>
+        <button id="newCheckinBtn" type="button" class="go hb">现在打卡</button>
+      </div>
+    </header>
+
+    <nav class="filters" aria-label="看哪几天">
+      <button id="todayBtn" type="button" class="pill">今天</button>
+      <button id="allBtn" type="button" class="pill">全部</button>
+      <label class="pickday">
+        <span>或者挑一天</span>
+        <input id="dateFilter" type="date" class="line" />
+      </label>
+    </nav>
+
+    <section id="historyList" class="days" aria-live="polite"></section>
+
+    <section class="sec backup" aria-labelledby="backupTitle">
+      <div class="sechead">
+        <div class="h2box">
+          <svg class="ul" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path class="uline" pathLength="100" d="M4 12 C 50 6, 120 16, 196 9"></path></svg>
+          <h2 id="backupTitle">备份</h2>
+        </div>
+        <p class="note">换电脑或想自己分析时用。JSON 能原样导回来，CSV 可以直接用表格打开。</p>
+      </div>
+      <div class="adds">
+        <button id="exportJsonBtn" type="button" class="add">导出 JSON</button>
+        <button id="exportCsvBtn" type="button" class="add">导出 CSV</button>
+        <label class="add filebtn">导入 JSON<input id="importInput" type="file" accept="application/json,.json" class="sr" /></label>
+      </div>
+    </section>
+  </div>
+
+  <div id="photoModal" class="photo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalCaption">
+    <div class="modal-card hb">
+      <span class="tape t1" aria-hidden="true"></span>
+      <span class="tape t2" aria-hidden="true"></span>
+      <div id="modalStage" class="modal-stage"></div>
+      <p id="modalCaption" class="modal-cap"></p>
+      <p id="modalMeta" class="modal-meta" hidden></p>
+      <div class="modal-acts">
+        <button id="modalGifBtn" type="button" class="go hb small">下载 GIF</button>
+        <button id="modalCloseBtn" type="button" class="act">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="historyStatus" class="toast hb" role="status"></p>
+
+  <script src="core.js"></script>
+  <script src="storage.js"></script>
+  <script src="pet-core.js"></script>
+  <script src="scene.js"></script>
+  <script src="gif-exporter.js"></script>
+  <script src="stats.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>打卡设置</title>
+  <link rel="stylesheet" href="hand.css" />
+</head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap></filter>
+    <filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="n"></feTurbulence><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2 1.4" result="m"></feColorMatrix><feComposite in="SourceGraphic" in2="m" operator="in"></feComposite></filter>
+  </svg>
+
+  <div class="wrap">
+    <header class="head">
+      <div class="titles">
+        <h1>设置</h1>
+        <p class="lede">定好记哪几项、几点提醒</p>
+        <svg class="arrow" width="64" height="44" viewBox="0 0 64 44" aria-hidden="true"><path class="ink" d="M4 26 C 18 10, 34 34, 54 18 M45 12 L55 18 L47 27"></path></svg>
+      </div>
+      <button id="openHistoryBtn" type="button" class="link">翻看记录历史</button>
+    </header>
+
+    <section class="sec" aria-labelledby="itemsTitle">
+      <div class="sechead">
+        <div class="h2box">
+          <svg class="ul" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path class="uline" pathLength="100" d="M4 12 C 50 6, 120 16, 196 9"></path></svg>
+          <h2 id="itemsTitle">记录项目</h2>
+        </div>
+        <p class="note">拖左边的把手换顺序；评分都从 0 开始。没打勾的项目打卡时不出现。</p>
+      </div>
+      <div class="adds">
+        <button id="addScoreBtn" type="button" class="add">+ 评分项目</button>
+        <button id="addBooleanBtn" type="button" class="add">+ 是/否项目</button>
+        <button id="addTextBtn" type="button" class="add">+ 文本项目</button>
+      </div>
+      <div id="itemsList" class="slips"></div>
+    </section>
+
+    <section class="sec" aria-labelledby="remindersTitle">
+      <div class="sechead">
+        <div class="h2box">
+          <svg class="ul" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path class="uline" pathLength="100" d="M4 10 C 60 16, 130 5, 196 12"></path></svg>
+          <h2 id="remindersTitle">每日提醒</h2>
+        </div>
+        <p class="note">每个时间点各记一次；记过了当天就不再提醒。</p>
+      </div>
+      <div class="adds">
+        <button id="addReminderBtn" type="button" class="add">+ 提醒时间</button>
+      </div>
+      <div id="remindersList" class="slips times"></div>
+    </section>
+  </div>
+
+  <footer class="savebar">
+    <div class="savein">
+      <p class="privacy">数据只存在这台电脑和浏览器同步里，不用账号，不联网。</p>
+      <span id="saveStatus" class="status" role="status"></span>
+      <button id="saveBtn" type="button" class="go hb">保存设置</button>
+    </div>
+  </footer>
+
+  <script src="core.js"></script>
+  <script src="storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
