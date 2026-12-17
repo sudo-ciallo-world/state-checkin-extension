@@ -1,6 +1,6 @@
 # ATTENTION State Check-in
 
-一个极简、离线、可自定义的 ATTENTION 状态记录浏览器扩展，兼容 Chrome 和 Edge（Manifest V3）。不需要服务器或账号，不联网，也不收集遥测。
+一个极简、离线、可自定义的 ATTENTION 状态记录浏览器扩展，兼容 Chrome 和 Edge（Manifest V3）。不需要服务器或账号，不联网，也不收集遥测。唯一的网络请求是本机 `127.0.0.1:8767`（专注闭环）：每 5 分钟把那边打的卡合并进来（`sync8767.js`），8767 没开就跳过。
 
 ## 安装
 

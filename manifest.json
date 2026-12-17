@@ -1,9 +1,13 @@
 {
   "manifest_version": 3,
   "name": "ATTENTION State Check-in",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "极简、可自定义的 ATTENTION 状态记录；支持每日多时段提醒、历史编辑和本地导出。",
-  "permissions": ["alarms", "storage", "contextMenus"],
+  "permissions": [
+    "alarms",
+    "storage",
+    "contextMenus"
+  ],
   "background": {
     "service_worker": "background.js"
   },
@@ -25,5 +29,8 @@
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
-  }
+  },
+  "host_permissions": [
+    "http://127.0.0.1:8767/*"
+  ]
 }

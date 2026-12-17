@@ -13,7 +13,11 @@ const allowedPermissions = new Set(['alarms', 'storage', 'notifications', 'conte
 for (const permission of manifest.permissions || []) {
   if (!allowedPermissions.has(permission)) errors.push(`发现未预期权限：${permission}`);
 }
-if (manifest.host_permissions?.length) errors.push('不应申请 host_permissions');
+// 2026-12-16：只允许本机 8767（专注闭环打卡合并），不出本机
+const allowedHosts = new Set(['http://127.0.0.1:8767/*']);
+for (const host of manifest.host_permissions || []) {
+  if (!allowedHosts.has(host)) errors.push(`不应申请 host_permissions：${host}`);
+}
 
 const referenced = [
   manifest.background?.service_worker,

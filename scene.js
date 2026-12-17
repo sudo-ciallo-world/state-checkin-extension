@@ -44,7 +44,9 @@
     const items = Array.isArray(record?.items) ? record.items : [];
     const focusItem = items.find(entry => entry.itemId === 'sustained_focus' && entry.type === 'score');
     const arousalItem = items.find(entry => entry.itemId === 'task_initiation' && entry.type === 'score');
-    const sideItem = items.find(entry => entry.itemId === 'side_effects' && entry.type === 'score');
+    // 8767 小窗打的卡第三项是「焦虑度」（2026-12-16 用户定），同样画成云和雨
+    const sideItem = items.find(entry => entry.itemId === 'side_effects' && entry.type === 'score')
+      || items.find(entry => entry.itemId === 'anxiety' && entry.type === 'score');
     const cupItem = items.find(entry => entry.itemId === 'caffeine' && entry.type === 'boolean');
     const textNote = items
       .filter(entry => entry.type === 'text')

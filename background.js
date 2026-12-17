@@ -1,4 +1,4 @@
-importScripts('core.js', 'storage.js');
+importScripts('core.js', 'storage.js', 'pet-core.js', 'sync8767.js'); // sync8767：合并 8767 专注闭环里打的卡
 importScripts('self-reload.js'); // 免开窗重载：改完往 reload-token.txt 写新内容
 
 const DAILY_PREFIX = 'attention:daily:';
@@ -122,6 +122,32 @@ async function notifyIfIncomplete(planned) {
   const slotKey = ADHCCore.makeSlotKey(planned.date, planned.id);
   if (await ATTENTIONStorage.isSlotComplete(slotKey)) return;
   // 到点只打开打卡页，不弹系统通知（2026-12-03 用户要求）
+  // 2026-12-16 用户：改成 8767 的打卡小窗（和评分助手同一个位置）；8767 没开才退回开 tab
+  await openScheduledCheckin(planned);
+}
+
+const DAILY_POPUP_URL = 'http://127.0.0.1:8767/focus-loop/api/checkin/daily';
+const BUSY_RETRY_MINUTES = 3;
+
+async function openScheduledCheckin(planned) {
+  let result = null;
+  try {
+    const response = await fetch(DAILY_POPUP_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: planned.id, date: planned.date, time: planned.time })
+    });
+    if (response.ok) result = await response.json();
+  } catch {
+    result = null;
+  }
+  if (result?.ok) return;
+  if (result?.busy) {
+    // 全屏提醒在显示 / 开会暂停 / 招式后的卡还挂着：过 3 分钟再来
+    const token = `${Date.now()}_busy`;
+    await chrome.alarms.create(`${SNOOZE_PREFIX}${payloadFor(planned)}:${token}`, { when: Date.now() + BUSY_RETRY_MINUTES * 60000 });
+    return;
+  }
   openCheckin('scheduled', planned);
 }
 
